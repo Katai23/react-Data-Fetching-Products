@@ -120,7 +120,7 @@ app.put("/products/:id", (req, res) => {
   const hasFound = products.find((product) => product.id === productId);
 
   if (!hasFound) {
-    res.status(404).json({
+    return res.status(404).json({
       message: `Product ${productId} not found`,
     });
   }
